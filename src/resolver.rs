@@ -181,6 +181,16 @@ impl Resolver {
                         self.declare("this");
                         self.define("this");
                         for p in params {
+                            if self
+                                .scopes
+                                .last()
+                                .is_some_and(|scope| scope.contains_key(p))
+                            {
+                                return Err(ParseError::from(format!(
+                                    "Already a variable with this name : ({}) in this scope.",
+                                    p
+                                )));
+                            }
                             self.declare(p);
                             self.define(p);
                         }

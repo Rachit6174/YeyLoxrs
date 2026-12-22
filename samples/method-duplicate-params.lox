@@ -1,0 +1,6 @@
+print "should not run";
+class Example {
+  method(a, a) {}
+}
+// expect stderr: Already a variable with this name : (a) in this scope.
+// expect exit: 65
